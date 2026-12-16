@@ -1,11 +1,12 @@
 <% if @repository.is_a? Repository::GitMirror %>
-    <%= link_to_function l(:button_copy_clone_url), 'copyTextToClipboard(this);', :class => 'icon icon-server-go', :title => @repository.url, data: {'clipboard-text' => @repository.url} %>
+    <%# copyTextToClipboard was renamed copyDataClipboardTextToClipboard in Redmine 6.1 %>
+    <%= link_to_function sprite_icon('copy-link', l(:button_copy_clone_url)), '(window.copyDataClipboardTextToClipboard || window.copyTextToClipboard)(this);', :class => 'icon icon-copy-link', :title => @repository.url, data: {'clipboard-text' => @repository.url} %>
 
     <% if home_url = @repository.home_url %>
         <% if home_url.include? "github.com" %>
-            <%= link_to l(:button_view_on_github), @repository.home_url, :class => 'icon icon-github' %>
+            <%= link_to sprite_icon('github', l(:button_view_on_github), plugin: 'redmine_git_mirror'), @repository.home_url, :class => 'icon icon-github' %>
         <% elsif home_url.include? "gitlab.com" %>
-            <%= link_to l(:button_view_on_gitlab), @repository.home_url, :class => 'icon icon-gitlab' %>
+            <%= link_to sprite_icon('gitlab', l(:button_view_on_gitlab), plugin: 'redmine_git_mirror'), @repository.home_url, :class => 'icon icon-gitlab' %>
         <% end %>
     <% end %>
 <% end %>

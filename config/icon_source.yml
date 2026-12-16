@@ -1,0 +1,4 @@
+- name: github
+  svg: brand-github
+- name: gitlab
+  svg: brand-gitlab
